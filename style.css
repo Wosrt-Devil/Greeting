@@ -1,0 +1,829 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: black;
+}
+
+body {
+    position: relative;
+}
+
+
+/* =========================
+   SCENE 1
+   ========================= */
+
+#scene1 {
+    position: fixed;
+
+    width: 100vw;
+    height: 100vh;
+
+    top: 0;
+    left: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: black;
+
+    z-index: 10;
+}
+
+#palm {
+    position: absolute;
+
+    color: rgb(180, 218, 234);
+
+    font-size: 65px;
+
+    z-index: 20;
+}
+
+#orbit {
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    left: 50%;
+    top: 50%;
+
+    margin-left: -160px;
+    margin-top: -160px;
+
+    border-radius: 50%;
+
+    animation: revolve 10s linear infinite;
+}
+
+.letter {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    color:  rgb(180, 218, 234);
+
+    font-size: 17px;
+    font-weight: bold;
+
+    width: 20px;
+    text-align: center;
+
+    margin-left: -10px;
+    margin-top: -10px;
+
+    transform-origin: center;
+}
+
+@keyframes revolve {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+
+/* =========================
+   SCENE 2
+   ========================= */
+
+#scene2 {
+    position: fixed;
+
+    width: 100vw;
+    height: 100vh;
+
+    top: 0;
+    left: 0;
+
+    background: #00030a;
+
+    overflow: hidden;
+
+    opacity: 0;
+
+    transition: opacity 3s ease;
+
+    z-index: 5;
+}
+
+
+/* STARS */
+
+.star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    opacity: 0.5;
+
+    animation: twinkle 1s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+
+    from {
+        transform: scale(0.5);
+        opacity: 0.3;
+    }
+
+    to {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+}
+
+
+/* AURORA */
+
+.aurora {
+    position: absolute;
+
+    width: 180%;
+    height: 45%;
+
+    left: -40%;
+    bottom: -10%;
+
+    border-radius: 50%;
+
+    filter: blur(35px);
+
+    opacity: 0;
+
+    animation:
+        auroraAppear 1s ease forwards,
+        auroraMove 7s ease-in-out infinite alternate;
+}
+
+.aurora1 {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 80, 255, 0.5),
+        rgba(0, 220, 255, 0.8),
+        transparent
+    );
+}
+
+.aurora2 {
+    bottom: 5%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(20, 70, 255, 0.5),
+        rgba(0, 255, 220, 0.6),
+        transparent
+    );
+
+    animation-delay: 1s;
+}
+
+.aurora3 {
+    bottom: 20%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(4, 46, 77, 0.48),
+        rgba(100, 220, 255, 0.4),
+        transparent
+    );
+
+    animation-delay: 2s;
+}
+
+@keyframes auroraAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+}
+
+@keyframes auroraMove {
+
+    from {
+        margin-left: -40px;
+    }
+
+    to {
+        margin-left: 40px;
+    }
+}
+/* =========================
+   CONVERSATION
+   ========================= */
+
+#conversation {
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 100;
+
+    pointer-events: none;
+}
+
+
+#message {
+
+    color: white;
+
+    font-size: 25px;
+
+    text-align: center;
+
+    line-height: 1.5;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+
+#message.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+#choices {
+
+    display: flex;
+
+    gap: 50px;
+
+    margin-top: 25px;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+
+    pointer-events: none;
+}
+
+
+#choices.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+    pointer-events: auto;
+}
+
+
+#choices button {
+
+    border: 1px solid rgba(255,255,255,0.5);
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    padding: 12px 20px;
+
+    border-radius: 25px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+}
+
+
+#choices button:active {
+
+    transform: scale(0.92);
+
+}
+/* =========================
+   SHARE OPTIONS
+   ========================= */
+
+#shareChoices {
+
+    display: flex;
+
+    gap: 18px;
+
+    margin-top: 25px;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+
+    pointer-events: none;
+}
+
+
+#shareChoices.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+    pointer-events: auto;
+}
+
+
+/* =========================
+   SHARE BOX
+   ========================= */
+
+#shareBox {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+
+    pointer-events: none;
+}
+
+
+#shareBox.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+    pointer-events: auto;
+}
+
+
+#wishInput {
+
+    width: 280px;
+
+    height: 110px;
+
+    resize: none;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+
+    background: rgba(0,0,0,0.35);
+
+    color: white;
+
+    font-size: 16px;
+
+    outline: none;
+
+    backdrop-filter: blur(10px);
+}
+
+
+#wishInput::placeholder {
+
+    color: rgba(255,255,255,0.55);
+}
+
+
+#sendWish {
+
+    border: 1px solid rgba(255,255,255,0.5);
+
+    background: rgba(255,255,255,0.1);
+
+    color: white;
+
+    padding: 11px 25px;
+
+    border-radius: 25px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+/* =========================
+   CLICK BUTTON
+   ========================= */
+
+#clickArea {
+    margin-top: 30px;
+
+    opacity: 0;
+    transform: scale(0.7);
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+}
+
+#clickArea.show {
+    opacity: 1;
+    transform: scale(1);
+
+    pointer-events: auto;
+}
+
+#clickButton {
+    padding: 14px 45px;
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(255,255,255,0.7);
+
+    background: rgba(255,255,255,0.1);
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    transition: transform 0.2s ease;
+}
+
+#clickButton:active {
+    transform: scale(0.9);
+}
+
+/* =========================
+   FINAL SCENE
+   ========================= */
+
+#finalScene {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background: black;
+
+    z-index: 500;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   SPACE TUNNEL
+   ========================= */
+
+#tunnel {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background: black;
+
+    overflow: hidden;
+}
+
+
+.tunnelRing {
+    position: absolute;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    border: 8px solid white;
+
+    opacity: 0;
+
+    box-shadow:
+        0 0 20px cyan,
+        0 0 40px blue,
+        0 0 70px purple;
+}
+
+
+#finalScene.tunnelActive .tunnelRing {
+    animation: tunnelMove 2s linear infinite;
+}
+
+
+.ring1 {
+    animation-delay: 0s !important;
+}
+
+.ring2 {
+    animation-delay: 0.3s !important;
+}
+
+.ring3 {
+    animation-delay: 0.6s !important;
+}
+
+.ring4 {
+    animation-delay: 0.9s !important;
+}
+
+.ring5 {
+    animation-delay: 1.2s !important;
+}
+
+.ring6 {
+    animation-delay: 1.5s !important;
+}
+
+
+@keyframes tunnelMove {
+
+    0% {
+        width: 20px;
+        height: 20px;
+
+        opacity: 1;
+
+        transform: rotate(0deg);
+    }
+
+    100% {
+        width: 1800px;
+        height: 1800px;
+
+        opacity: 0;
+
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================
+   RED BIRTHDAY SCREEN
+   ========================= */
+
+#birthdayRain {
+    position: absolute;
+
+    width: 200%;
+    height: 100%;
+
+    background: rgb(0, 0, 0);
+
+    opacity: 0;
+
+    overflow: hidden;
+}
+
+
+/* Each falling HAPPY BIRTHDAY */
+
+.birthdayColumn {
+    position: absolute;
+
+    top: -100vh;
+
+    color: rgb(3, 75, 158);
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    line-height: 1.15;
+
+    text-align: center;
+
+    animation: birthdayFall 4s linear infinite;
+}
+
+
+@keyframes birthdayFall {
+
+    from {
+        transform: translateY(-100vh);
+    }
+
+    to {
+        transform: translateY(200vh);
+    }
+
+}
+
+
+/* =========================
+   FINAL TEXT
+   ========================= */
+
+#finalText {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 20;
+
+    pointer-events: none;
+}
+
+
+#yogitaText {
+
+    color: #d021a4;
+
+    font-size: 42px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform: scale(0.5);
+
+    text-shadow:
+        0 0 10px #d41faa,
+        0 0 10px #d41faa,
+        0 0 25px #d41faa;
+}
+
+
+#happyText {
+
+    color: #d41faa;
+
+    font-size: 34px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform: scale(0.5);
+
+    text-shadow:
+        0 0 10px #d41faa,
+        0 0 30px #d41faa;
+}
+
+
+#devil {
+
+    margin-top: 20px;
+
+    font-size: 65px;
+
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    filter:
+        drop-shadow(0 0 10px rgb(208, 60, 127));
+}
+
+
+/* =========================
+   FINAL ANIMATIONS
+   ========================= */
+
+#finalScene.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#finalScene.tunnelActive .tunnelRing {
+    animation: tunnelMove 2s linear infinite;
+}
+
+#finalScene.showRain #birthdayRain {
+    opacity: 1;
+}
+
+#finalScene.showYogita #yogitaText {
+    animation: textAppear 1s ease forwards;
+}
+
+#finalScene.showHappy #happyText {
+    animation: textAppear 1s ease forwards;
+}
+
+#finalScene.showHappy #devil {
+    animation: devilAppear 1s ease forwards;
+}
+
+@keyframes textAppear {
+
+    from {
+        opacity: 0;
+
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+
+}
+
+
+@keyframes devilAppear {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(30px) rotate(-10deg);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0) rotate(0deg);
+    }
+
+}
